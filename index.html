@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Alcateia: um livro para Antonia</title>
+<meta name="claude:search" content="Livro digital animado em português para Antonia, com capa de couro azul e dourado, sumário, capítulos com letra capitular e páginas que viram em 3D com sombra realista. Tema de lua cheia e alcateia inspirado em Teen Wolf, com lobo e lua na capa, estrelas, vaga-lumes e confete no final.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=EB+Garamond:ital@0;1&display=swap">
+<style>
+:root{--night:#0a0e1f;--deep:#17204a;--moon:#eef1f8;--gold:#f2b34a;--ink:#2a2118;--paper:#f1e6cd;--rust:#8a4b12;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{margin:0;min-height:100%;background:var(--night);color:var(--moon);font-family:"EB Garamond",Georgia,serif}
+body{background:radial-gradient(ellipse at 50% 12%,var(--deep) 0%,var(--night) 70%) fixed var(--night);min-height:100vh;overflow-x:hidden}
+.fx{position:fixed;inset:0;pointer-events:none}
+.star{position:absolute;width:2px;height:2px;border-radius:50%;background:var(--moon);animation:tw 3s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:.9;transform:scale(1.4)}}
+.moon{position:fixed;top:4vh;right:8vw;width:min(22vw,110px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 36%,#fff,var(--moon) 55%,#c4cbe0);animation:glow 5s ease-in-out infinite;pointer-events:none}
+@keyframes glow{0%,100%{box-shadow:0 0 40px 12px rgba(238,241,248,.25),0 0 120px 40px rgba(120,140,220,.15)}50%{box-shadow:0 0 70px 24px rgba(238,241,248,.45),0 0 180px 70px rgba(120,140,220,.28)}}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+main{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:28px 16px}
+.stage{perspective:2000px;animation:enter 1.4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes enter{from{opacity:0;transform:translateY(40px) scale(.92) rotateX(12deg)}to{opacity:1;transform:none}}
+.float{animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.book{position:relative;width:min(82vw,350px);height:min(64vh,520px);transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.45,.05,.2,1)}
+@media (min-width:760px){.book.open{transform:translateX(50%)}}
+.ground{position:absolute;left:4%;right:-4%;bottom:-26px;height:26px;background:radial-gradient(ellipse,rgba(0,0,0,.6),transparent 70%);filter:blur(5px);transform:translateZ(-30px)}
+.edge{position:absolute;top:4px;bottom:4px;right:-7px;width:9px;border-radius:0 3px 3px 0;background:repeating-linear-gradient(180deg,#e6d9bb 0 2px,#bfae85 2px 3px);transform:translateZ(-2px)}
+.ribbon{position:absolute;bottom:-34px;left:64%;width:13px;height:56px;background:linear-gradient(90deg,#7a1424,#b3202f);clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);transform:translateZ(-3px)}
+.leaf{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.45,.05,.2,1)}
+.leaf.f{transform:rotateY(-180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:3px 12px 12px 3px;overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.5)}
+.sh{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(90deg,rgba(0,0,0,.65),rgba(0,0,0,.05) 70%)}
+.turning .sh{animation:shade 1.1s ease-in-out}
+@keyframes shade{0%,100%{opacity:0}50%{opacity:.6}}
+.back{transform:rotateY(180deg);border-radius:12px 3px 3px 12px;background:linear-gradient(270deg,#cdbd98 0,var(--paper) 12%,#f6edd8)}
+.back.end{background:linear-gradient(135deg,#1d2a60,#0a0e1f);display:flex;align-items:center;justify-content:center}
+.back.end span{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--gold);font-size:1.35rem;text-align:center;border:1px solid rgba(242,179,74,.6);padding:1.4em 1.6em;border-radius:3px;box-shadow:inset 0 0 0 4px #0a0e1f,inset 0 0 0 5px rgba(242,179,74,.4);line-height:1.4}
+.paper{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/><feColorMatrix values='0 0 0 0 .3 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),linear-gradient(90deg,#c9b88f 0,var(--paper) 10%,#f6edd8 100%);color:var(--ink);padding:10% 10% 9% 14%;display:flex;flex-direction:column;justify-content:center;line-height:1.62;font-size:clamp(1.02rem,4.2vw,1.2rem)}
+.paper h2{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:1.9em;line-height:1.1;margin:0 0 .35em;color:var(--rust)}
+.paper small{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.05em;color:#7a6a4c;margin-bottom:.2em}
+.orn{width:70px;height:14px;margin:.2em 0 1em;opacity:.8}
+.paper p{margin:0 0 .9em;opacity:0;text-align:justify;hyphens:auto}
+.paper p.first::first-letter{float:left;font-family:"Cormorant Garamond",serif;font-weight:700;font-size:3.4em;line-height:.78;padding:.06em .1em 0 0;color:var(--rust)}
+.show .paper p,.show .paper h2,.show .paper small,.show .paper ol{animation:up .8s both}
+.paper h2,.paper small,.paper ol{opacity:0}
+.show .paper small{animation-delay:.2s}.show .paper h2{animation-delay:.4s}
+.show .paper p:nth-of-type(1),.show .paper ol{animation-delay:.8s}.show .paper p:nth-of-type(2){animation-delay:1.2s}.show .paper p:nth-of-type(3){animation-delay:1.6s}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.num{position:absolute;bottom:3.5%;left:0;right:0;text-align:center;font-family:"Cormorant Garamond",serif;font-size:.95rem;color:#8a7a5c}
+.centered{align-items:center;text-align:center}
+.centered p{text-align:center}
+.epi{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.45em;line-height:1.35}
+.paper ol{list-style:none;margin:0;padding:0;width:100%}
+.paper li{display:flex;align-items:baseline;gap:.5em;margin:.7em 0}
+.paper li i{flex:1;border-bottom:1.5px dotted #8a7a5c;transform:translateY(-.25em)}
+.paper li em{font-family:"Cormorant Garamond",serif;font-size:1.1em}
+.cover{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3'/><feColorMatrix values='0 0 0 0 .6 0 0 0 0 .7 0 0 0 0 1 0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),linear-gradient(145deg,#233372,#0a0e1f 80%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;padding:12%;border-left:9px solid #050816}
+.cover::before{content:"";position:absolute;inset:16px;border:1.5px solid var(--gold);border-radius:2px 8px 8px 2px;opacity:.75}
+.cover::after{content:"";position:absolute;inset:22px;border:1px solid rgba(242,179,74,.35);border-radius:2px 8px 8px 2px}
+.cover svg{width:52%;margin-bottom:5%;overflow:visible;animation:howlglow 3.5s ease-in-out infinite}
+@keyframes howlglow{50%{filter:drop-shadow(0 0 14px rgba(242,179,74,.8))}}
+.cover h1{margin:0;font-family:"Cormorant Garamond",serif;font-weight:700;font-size:clamp(2.4rem,11vw,3.2rem);letter-spacing:.08em;background:linear-gradient(100deg,#8a5a14 20%,#ffe9a8 45%,#f2b34a 55%,#8a5a14 80%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3.6s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+.cover p{margin:.5em 0 0;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.25rem;opacity:.9}
+.cover small{position:absolute;bottom:9%;font-style:italic;opacity:.7;animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(8px)}}
+nav{display:flex;align-items:center;gap:16px;width:min(82vw,350px);justify-content:space-between}
+nav button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(242,179,74,.7);background:rgba(10,14,31,.6);color:var(--gold);cursor:pointer;display:grid;place-items:center;transition:.3s}
+nav button:hover:not(:disabled){background:var(--gold);color:var(--night);box-shadow:0 0 22px rgba(242,179,74,.6)}
+nav button:disabled{opacity:.3;cursor:default}
+nav svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.prog{flex:1;text-align:center;font-family:"Cormorant Garamond",serif;font-size:1.1rem}
+.bar{height:2px;margin-top:6px;background:rgba(238,241,248,.2);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);box-shadow:0 0 8px var(--gold);transition:width 1s}
+button:focus-visible{outline:3px solid var(--moon);outline-offset:3px}
+#howl{font:inherit;font-family:"Cormorant Garamond",serif;font-weight:700;font-size:1.05em;color:var(--rust);background:transparent;border:1.5px solid var(--rust);border-radius:999px;padding:.4em 1.4em;margin-top:.6em;cursor:pointer;transition:.3s}
+#howl:hover{background:var(--rust);color:var(--paper)}
+.fl{position:fixed;bottom:-40px;font-size:1.7rem;pointer-events:none;z-index:60;animation:rise 5s linear forwards}
+@keyframes rise{to{transform:translateY(-115vh) rotate(40deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.paper p,.paper h2,.paper small,.paper ol,.stage{opacity:1}}
+</style>
+</head>
+<body>
+<div class="fx" id="sky"></div>
+<div class="moon"></div>
+<canvas id="cv"></canvas>
+<main>
+<div class="stage"><div class="float"><div class="book" id="book">
+<div class="ground"></div><div class="edge"></div><div class="ribbon"></div>
+<div class="leaf"><div class="face cover" id="cover"><svg viewBox="-6 0 106 120" aria-hidden="true"><defs><radialGradient id="g" cx="40%" cy="35%"><stop offset="0" stop-color="#fff3c9"/><stop offset="1" stop-color="#f2b34a"/></radialGradient></defs><circle cx="66" cy="42" r="40" fill="url(#g)"/><path fill="#0a0e1f" d="M8 118 L14 96 C16 80 28 68 42 64 C50 60 52 50 54 40 L52 28 L58 24 L60 10 L66 22 L74 14 L90 4 L94 8 L84 20 L78 30 L70 36 C68 46 66 56 70 66 C78 74 80 90 78 118 Z"/><path fill="#0a0e1f" d="M10 112 C-6 106 -4 90 8 84 C2 94 6 102 16 104 Z"/></svg><h1>Alcateia</h1><p>um livro para Antonia</p><small>toque para abrir</small></div><div class="face back end"><span>Ex libris<br>Antonia</span></div></div>
+<div class="leaf"><div class="face paper centered"><small>Dedicatória</small><svg class="orn" viewBox="0 0 70 14" aria-hidden="true"><path d="M2 7H26M44 7H68" stroke="#8a4b12" stroke-width="1"/><circle cx="35" cy="7" r="5" fill="none" stroke="#8a4b12"/><circle cx="37" cy="6" r="4" fill="#8a4b12"/></svg><p class="epi">Para Antonia, que faz a lua cheia parecer pouco.</p><span class="num">1</span></div><div class="face back"></div></div>
+<div class="leaf"><div class="face paper"><h2>Sumário</h2><svg class="orn" viewBox="0 0 70 14" aria-hidden="true"><path d="M2 7H26M44 7H68" stroke="#8a4b12" stroke-width="1"/><circle cx="35" cy="7" r="5" fill="none" stroke="#8a4b12"/><circle cx="37" cy="6" r="4" fill="#8a4b12"/></svg><ol><li><span>I. A lua cheia</span><i></i><em>3</em></li><li><span>II. A âncora</span><i></i><em>4</em></li><li><span>III. A alcateia</span><i></i><em>5</em></li><li><span>Epílogo</span><i></i><em>6</em></li></ol><span class="num">2</span></div><div class="face back"></div></div>
+<div class="leaf"><div class="face paper"><small>Capítulo I</small><h2>A lua cheia</h2><svg class="orn" viewBox="0 0 70 14" aria-hidden="true"><path d="M2 7H26M44 7H68" stroke="#8a4b12" stroke-width="1"/><circle cx="35" cy="7" r="5" fill="none" stroke="#8a4b12"/><circle cx="37" cy="6" r="4" fill="#8a4b12"/></svg><p class="first">Dizem que na noite de lua cheia a gente enxerga quem realmente importa.</p><p>Hoje a lua está inteira e o seu nome foi o primeiro que apareceu.</p><span class="num">3</span></div><div class="face back"></div></div>
+<div class="leaf"><div class="face paper"><small>Capítulo II</small><h2>A âncora</h2><svg class="orn" viewBox="0 0 70 14" aria-hidden="true"><path d="M2 7H26M44 7H68" stroke="#8a4b12" stroke-width="1"/><circle cx="35" cy="7" r="5" fill="none" stroke="#8a4b12"/><circle cx="37" cy="6" r="4" fill="#8a4b12"/></svg><p class="first">Numa alcateia, todo mundo precisa de alguém que funcione como âncora quando as coisas ficam selvagens.</p><p>Você é essa amiga: baixa o barulho, ri comigo no caos e deixa o caminho claro.</p><span class="num">4</span></div><div class="face back"></div></div>
+<div class="leaf"><div class="face paper"><small>Capítulo III</small><h2>A alcateia</h2><svg class="orn" viewBox="0 0 70 14" aria-hidden="true"><path d="M2 7H26M44 7H68" stroke="#8a4b12" stroke-width="1"/><circle cx="35" cy="7" r="5" fill="none" stroke="#8a4b12"/><circle cx="37" cy="6" r="4" fill="#8a4b12"/></svg><p class="first">Este livro não tem garras nem uivo, só um aviso: você é da minha alcateia pra sempre, queira ou não.</p><p>Valeu por ser minha amiga!</p><span class="num">5</span></div><div class="face back"></div></div>
+<div class="leaf"><div class="face paper centered"><small>Epílogo</small><h2>Fim? Nunca.</h2><svg class="orn" viewBox="0 0 70 14" aria-hidden="true"><path d="M2 7H26M44 7H68" stroke="#8a4b12" stroke-width="1"/><circle cx="35" cy="7" r="5" fill="none" stroke="#8a4b12"/><circle cx="37" cy="6" r="4" fill="#8a4b12"/></svg><p>Com carinho,<br><em>ANA luiza</em></p><button id="howl">Uivar para a lua</button><span class="num">6</span></div><div class="face back"></div></div>
+</div></div></div>
+<nav><button id="prev" aria-label="Página anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="prog"><span id="cnt">Capa</span><div class="bar"><i id="bar"></i></div></div><button id="next" aria-label="Próxima página"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></nav>
+</main>
+<script>
+(function(){
+var RM=matchMedia('(prefers-reduced-motion:reduce)').matches,sky=document.getElementById('sky');
+for(var i=0;i<80;i++){var s=document.createElement('div');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*70+'%';s.style.animationDelay=Math.random()*3+'s';sky.appendChild(s);}
+var leaves=[].slice.call(document.querySelectorAll('.leaf')),N=leaves.length,cur=0,book=document.getElementById('book'),partied=false;
+[].forEach.call(document.querySelectorAll('.face'),function(f){var d=document.createElement('i');d.className='sh';f.appendChild(d);});
+var cv=document.getElementById('cv'),cx=cv.getContext('2d'),W,H,P=[],COL=['#f2b34a','#d1283a','#4aa3ff','#eef1f8','#7cf2c0'];
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;}rs();addEventListener('resize',rs);
+for(i=0;i<40;i++)P.push({x:Math.random()*W,y:H*.3+Math.random()*H*.7,r:1+Math.random()*2,a:Math.random()*6,v:.2+Math.random()*.5});
+function tick(){cx.clearRect(0,0,W,H);for(var k=P.length-1;k>=0;k--){var p=P[k],c='#f2b34a';
+if(p.life){p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.life-=.01;c=p.c;if(p.life<=0){P.splice(k,1);continue;}cx.globalAlpha=Math.min(1,p.life);}
+else{p.a+=.02;p.x+=Math.sin(p.a)*.5;p.y-=p.v*.4;if(p.y<H*.2){p.y=H;p.x=Math.random()*W;}cx.globalAlpha=.3+.4*Math.sin(p.a*2.3);}
+cx.beginPath();cx.fillStyle=c;cx.shadowColor=c;cx.shadowBlur=10;cx.arc(p.x,p.y,p.r,0,6.283);cx.fill();}
+requestAnimationFrame(tick);}
+if(!RM)tick();
+function confetti(n){for(var k=0;k<n;k++)P.push({x:Math.random()*W,y:-10,r:2+Math.random()*3,vx:(Math.random()-.5)*3,vy:2+Math.random()*3,life:2.5,c:COL[Math.floor(Math.random()*COL.length)]});}
+function emojis(){var E=['💛','🐺','✨','🌕','💙'],n=0,iv=setInterval(function(){var e=document.createElement('div');e.className='fl';e.textContent=E[Math.floor(Math.random()*E.length)];e.style.left=Math.random()*95+'%';document.body.appendChild(e);setTimeout(function(){e.remove();},5200);if(++n>14)clearInterval(iv);},300);}
+function party(){if(RM)return;var n=0,iv=setInterval(function(){confetti(40);if(++n>8)clearInterval(iv);},450);emojis();}
+function render(prev){
+leaves.forEach(function(l,j){var f=j<cur,was=l.classList.contains('f');
+if(f){l.style.zIndex=100+j;}else if(was){l.style.zIndex=100+j;setTimeout(function(){if(!l.classList.contains('f'))l.style.zIndex=N-j;},1100);}else{l.style.zIndex=N-j;}
+if(f!==was){l.classList.add('turning');setTimeout(function(){l.classList.remove('turning');},1150);}
+l.classList.toggle('f',f);l.classList.toggle('show',j===cur);});
+book.classList.toggle('open',cur>0);
+document.getElementById('cnt').textContent=cur===0?'Capa':cur+' de '+(N-1);
+document.getElementById('bar').style.width=(cur/(N-1)*100)+'%';
+document.getElementById('prev').disabled=cur===0;
+document.getElementById('next').disabled=cur===N-1;
+if(cur===N-1&&!partied){partied=true;party();}}
+function go(d){var t=cur+d;if(t<0||t>N-1)return;cur=t;render();}
+document.getElementById('next').onclick=function(){go(1);};
+document.getElementById('prev').onclick=function(){go(-1);};
+document.getElementById('cover').onclick=function(){go(1);};
+addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);});
+var sx=null;addEventListener('pointerdown',function(e){sx=e.clientX;});
+addEventListener('pointerup',function(e){if(sx===null)return;var dx=e.clientX-sx;sx=null;if(dx<-50)go(1);else if(dx>50)go(-1);});
+document.getElementById('howl').onclick=function(){if(!RM){confetti(80);emojis();}};
+render();
+})();
+</script>
+</body>
+</html>
